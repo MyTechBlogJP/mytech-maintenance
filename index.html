@@ -38,6 +38,8 @@ header{display:flex; align-items:center; justify-content:space-between; padding:
 .eyebrow{font:600 11px/1 var(--mono); letter-spacing:.3em; color:var(--gold)}
 h1{margin:12px 0 8px; font-size:clamp(19px,2.8vw,27px); font-weight:700; letter-spacing:.04em; line-height:1.5}
 .lead{margin:0; color:var(--sub); font-size:clamp(13px,1.4vw,15px); line-height:1.8}
+.lead a{color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(212,172,85,.45)}
+.lead a:hover{color:var(--gold-2); border-bottom-color:var(--gold-2)}
 .panel{position:relative; flex:0 0 auto; height:clamp(150px,30vh,240px); border:1px solid var(--line); border-radius:12px;
   background:rgba(8,15,30,.6); overflow:hidden}
 .panel canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
@@ -72,7 +74,7 @@ footer{text-align:center; font-size:11px; color:var(--dim); padding:10px 0 14px}
   <section class="hero">
     <div class="eyebrow">MAINTENANCE</div>
     <h1>ただいま、サーバーはメンテナンス中です。</h1>
-    <p class="lead">復旧時期は未定です。復旧したら X でお知らせします。</p>
+    <p class="lead">最新の状況は、<a href="https://x.com/MyTechBlogJP" rel="noopener">X（@MyTechBlogJP）</a>でお知らせしています。</p>
   </section>
 
   <div class="panel" id="panel">
@@ -266,7 +268,7 @@ footer{text-align:center; font-size:11px; color:var(--dim); padding:10px 0 14px}
     dig:function(a){ var h=(a[0]||'mytech-blog.com').toLowerCase();
       if(/mytech-blog/.test(h))return [';; ANSWER SECTION:',h+'.  300  IN  A  185.199.108.153',{t:';; いまは GitHub Pages のお知らせページに向けています',c:'mute'}];
       return [';; ANSWER SECTION:',h+'.  3600  IN  A  192.0.2.1',{t:';; 例のアドレス（RFC 5737）です',c:'mute'}]; },
-    status:function(){return [{t:'blog ........ メンテナンス中',c:'err'},{t:'network lab . メンテナンス中',c:'err'},{t:'tools ....... メンテナンス中',c:'err'},{t:'このページ .. 元気です',c:'ok'},'復旧したら X（@MyTechBlogJP）でお知らせします。'];},
+    status:function(){return [{t:'blog ........ メンテナンス中',c:'err'},{t:'network lab . メンテナンス中',c:'err'},{t:'tools ....... メンテナンス中',c:'err'},{t:'このページ .. 元気です',c:'ok'},'最新の状況は X（@MyTechBlogJP）でお知らせしています。'];},
     uptime:function(){return ['このページを開いてから '+since()+'。のんびりしていってください。'];},
     ls:function(){return ['articles/（お昼寝中）  labs/（お昼寝中）  tools/（お昼寝中）  this-page.html'];},
     whoami:function(){return ['guest。ブログを見に来てくれた、大切な読者さんです。'];},
