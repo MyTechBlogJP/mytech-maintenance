@@ -4,106 +4,249 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1529">
 <title>メンテナンス中 | MY TECH BLOG</title>
 <style>
 :root{
-  --navy:#1f2f4a; --navy-2:#2a3f62; --ink:#2b313a; --sub:#6b7480;
-  --bg:#eef0f3; --card:#ffffff; --line:#dfe3e9; --gold:#b8913a; --gold-soft:#f6efdf;
-  --red:#b5523f; --grid:rgba(31,47,74,.06);
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --ink:#e4e7ec; --sub:#9aa3ae; --bg:#141a24; --card:#1b2330; --line:#2c3646;
-    --gold:#d4ac55; --gold-soft:#2a2618; --red:#d9735f; --grid:rgba(160,180,210,.06);
-  }
+  --sky-1:#0b1529; --sky-2:#13254a; --ink:#eef2f9; --sub:#9fb0cc; --dim:#5d6f8f;
+  --gold:#d4ac55; --gold-2:#f6d98a; --red:#e0705c; --green:#8fd1a8; --line:#26375a;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0;height:100%}
 body{
-  min-height:100vh; display:flex; flex-direction:column;
+  min-height:100vh; color:var(--ink); overflow-x:hidden;
+  background:radial-gradient(1200px 700px at 70% -10%, #1c3466 0%, var(--sky-2) 35%, var(--sky-1) 75%);
   font-family:"IBM Plex Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;
-  color:var(--ink); background:var(--bg); line-height:1.8; -webkit-font-smoothing:antialiased;
+  -webkit-font-smoothing:antialiased;
 }
-.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
-header{background:var(--navy); color:#fff}
-.bar{max-width:1080px; margin:0 auto; padding:18px 24px; display:flex; align-items:center; justify-content:space-between}
-.logo{font-weight:700; letter-spacing:.14em; font-size:18px; color:#fff; text-decoration:none}
+canvas#sky{position:fixed; inset:0; width:100%; height:100%; display:block; cursor:crosshair}
+.wrap{position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column; pointer-events:none}
+.wrap a,.wrap input,.term{pointer-events:auto}
+header{display:flex; align-items:center; justify-content:space-between; padding:20px 28px}
+.logo{font-weight:700; letter-spacing:.16em; font-size:17px}
 .logo span{color:var(--gold)}
-.pill{font-size:11px; font-weight:600; line-height:1; letter-spacing:.12em; padding:7px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px}
-.hero{
-  background:var(--navy-2);
-  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
-  background-size:28px 28px; color:#fff; text-align:center; padding:64px 24px 96px;
-}
-.eyebrow{font-size:12px; font-weight:600; letter-spacing:.24em; color:var(--gold)}
-.hero h1{margin:18px 0 10px; font-size:clamp(24px,3.6vw,34px); line-height:1.45; letter-spacing:.04em}
-.hero p{margin:0; color:rgba(255,255,255,.78); font-size:15px}
-main{
-  flex:1; background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:28px 28px; padding:0 24px 64px;
-}
-.card{
-  max-width:760px; margin:-56px auto 0; background:var(--card); border:1px solid var(--line);
-  border-radius:16px; box-shadow:0 10px 30px rgba(20,30,50,.08); overflow:hidden; position:relative;
-}
-.card::before{content:""; position:absolute; left:0; top:0; right:0; height:4px; background:var(--gold)}
-.sec{padding:28px 32px}
-.sec + .sec{border-top:1px solid var(--line)}
-.label{font-size:11px; font-weight:600; line-height:1; letter-spacing:.18em; color:var(--sub); margin-bottom:14px}
-.status{list-style:none; margin:0; padding:0; display:grid; gap:10px}
-.status li{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border:1px solid var(--line); border-radius:10px}
-.name{font-weight:600}
-.state{font-size:12px; font-weight:600; letter-spacing:.06em; display:flex; align-items:center; gap:8px; white-space:nowrap; color:var(--red)}
-.dot{width:8px; height:8px; border-radius:50%; background:currentColor; animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.25}}
-@media (prefers-reduced-motion: reduce){.dot{animation:none}}
-.note{margin:0; font-size:15px}
-.note + .note{margin-top:10px}
-.cta{display:inline-flex; align-items:center; gap:10px; margin-top:18px; padding:11px 18px; border-radius:10px;
-  background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:14px}
-.cta:hover{background:var(--navy-2)}
-.cta svg{width:16px; height:16px}
-.hint{background:var(--gold-soft); border-radius:10px; padding:12px 16px; font-size:13px; color:var(--sub); margin-top:16px}
-footer{text-align:center; font-size:12px; color:var(--sub); padding:24px}
-@media (max-width:560px){ .sec{padding:22px 20px} .hero{padding:48px 20px 84px} }
+.xbtn{display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid rgba(212,172,85,.6);
+  border-radius:999px; color:var(--gold); text-decoration:none; font-size:13px; background:rgba(11,21,41,.55); backdrop-filter:blur(4px)}
+.xbtn:hover{background:rgba(212,172,85,.12)}
+.xbtn svg{width:14px; height:14px}
+.hero{text-align:center; padding:6vh 24px 0}
+.eyebrow{font:600 12px/1 var(--mono); letter-spacing:.3em; color:var(--gold)}
+h1{margin:18px 0 12px; font-size:clamp(22px,3.4vw,36px); font-weight:700; letter-spacing:.04em; line-height:1.5;
+  text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.lead{margin:0; color:var(--sub); font-size:clamp(14px,1.5vw,16px); line-height:1.9}
+.hint{margin-top:14px; font:12px/1.6 var(--mono); color:var(--dim)}
+.spacer{flex:1; min-height:34vh}
+.term{width:min(760px,calc(100% - 32px)); margin:0 auto 28px; background:rgba(6,12,24,.82); border:1px solid var(--line);
+  border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,.45); backdrop-filter:blur(6px); overflow:hidden}
+.term-bar{display:flex; align-items:center; gap:7px; padding:10px 14px; border-bottom:1px solid var(--line)}
+.term-bar i{width:10px; height:10px; border-radius:50%; display:block}
+.term-bar b{flex:1; text-align:center; font:500 12px var(--mono); color:var(--dim); margin-right:44px}
+.out{height:170px; overflow-y:auto; padding:12px 16px 4px; font:13px/1.7 var(--mono); color:#cbd5e6; white-space:pre-wrap; word-break:break-word}
+.out .cmd{color:var(--green)} .out .err{color:var(--red)} .out .ok{color:var(--gold-2)} .out .mute{color:var(--dim)}
+.line{display:flex; align-items:center; gap:8px; padding:4px 16px 14px; font:13px var(--mono)}
+.line label{color:var(--green); white-space:nowrap}
+.line input{flex:1; background:transparent; border:0; outline:0; color:var(--ink); font:13px var(--mono); caret-color:var(--gold)}
+footer{text-align:center; font-size:11px; color:var(--dim); padding:0 0 18px}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+@media (max-width:600px){ header{padding:16px} .out{height:140px} .spacer{min-height:30vh} }
 </style>
 </head>
 <body>
-<header>
-  <div class="bar">
-    <span class="logo">MY TECH <span>BLOG</span></span>
-    <span class="pill mono">MAINTENANCE</span>
-  </div>
-</header>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <div class="logo">MY TECH <span>BLOG</span></div>
+    <a class="xbtn" href="https://x.com/MyTechBlogJP" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>
+      @MyTechBlogJP
+    </a>
+  </header>
 
-<section class="hero">
-  <div class="eyebrow mono">SERVICE NOTICE</div>
-  <h1>現在、ブログと NETWORK LAB を<br>ご利用いただけません</h1>
-  <p>ご迷惑をおかけして申し訳ありません。</p>
-</section>
+  <section class="hero">
+    <div class="eyebrow">MAINTENANCE</div>
+    <h1>ただいま、サーバーはメンテナンス中です。</h1>
+    <p class="lead">復旧時期は未定です。復旧したら X でお知らせします。</p>
+    <p class="hint">夜空をクリックすると ping が飛びます ・ 下のターミナルで help と打ってみてください</p>
+  </section>
 
-<main>
-  <article class="card">
-    <div class="sec">
-      <div class="label mono">STATUS</div>
-      <ul class="status">
-        <li><span class="name">ブログ（記事）</span><span class="state mono"><span class="dot"></span>停止中</span></li>
-        <li><span class="name">NETWORK LAB・計算ツール</span><span class="state mono"><span class="dot"></span>停止中</span></li>
-      </ul>
-    </div>
-    <div class="sec">
-      <div class="label mono">WHAT HAPPENED</div>
-      <p class="note">サーバー（ConoHa WING）の停止により、アクセスできない状態です。</p>
-      <p class="note">復旧の時期は未定です。復旧したら X でお知らせします。</p>
-      <a class="cta" href="https://x.com/MyTechBlogJP" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>
-        @MyTechBlogJP で最新情報を見る
-      </a>
-      <div class="hint">しばらくしてから、もう一度アクセスしてみてください。</div>
-    </div>
-  </article>
-</main>
+  <div class="spacer"></div>
 
-<footer>© MY TECH BLOG</footer>
+  <section class="term" aria-label="ターミナル">
+    <div class="term-bar"><i style="background:#e0705c"></i><i style="background:#d4ac55"></i><i style="background:#5fae86"></i><b>guest@mytech-blog:~</b></div>
+    <div class="out" id="out" aria-live="polite"></div>
+    <form class="line" id="form" autocomplete="off">
+      <label for="cmd">guest@mytech-blog:~$</label>
+      <input id="cmd" spellcheck="false" autocapitalize="off" aria-label="コマンドを入力">
+    </form>
+  </section>
+
+  <footer>© MY TECH BLOG</footer>
+</div>
+
+<script>
+(function(){
+  var cv=document.getElementById('sky'), cx=cv.getContext('2d');
+  var W=0,H=0,DPR=1, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stars=[], nodes=[], links=[], packets=[], pings=[], t0=performance.now();
+
+  var defs=[
+    {id:'you',  name:'あなた',       x:.10,y:.56},
+    {id:'isp',  name:'ISP',          x:.25,y:.44},
+    {id:'ix',   name:'IX',           x:.38,y:.60},
+    {id:'dns',  name:'DNS',          x:.50,y:.46},
+    {id:'wing', name:'WING（休憩中）',x:.70,y:.36, down:true},
+    {id:'cdn',  name:'回り道',       x:.66,y:.62},
+    {id:'gh',   name:'GitHub Pages', x:.86,y:.52, goal:true}
+  ];
+  var edges=[['you','isp'],['isp','ix'],['isp','dns'],['ix','dns'],['dns','wing'],['dns','cdn'],['ix','cdn'],['cdn','gh'],['wing','gh']];
+
+  function node(id){for(var i=0;i<nodes.length;i++)if(nodes[i].id===id)return nodes[i];}
+
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2); W=innerWidth; H=innerHeight;
+    cv.width=W*DPR; cv.height=H*DPR; cx.setTransform(DPR,0,0,DPR,0,0);
+    var top=Math.min(H*0.30,260), bot=H-Math.min(H*0.36,300);
+    nodes=defs.map(function(d){return {id:d.id,name:d.name,down:d.down,goal:d.goal,
+      x:W*(W<600?(0.06+d.x*0.88):d.x), y:top+(bot-top)*((d.y-.3)/.4)}});
+    links=edges.map(function(e){return {a:node(e[0]),b:node(e[1]),dead:e[0]==='wing'||e[1]==='wing'}});
+    stars=[]; var n=Math.round(W*H/5200);
+    for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,p:Math.random()*6.28,s:.4+Math.random()*1.2});
+  }
+
+  var routes=[['you','isp','dns','cdn','gh'],['you','isp','ix','cdn','gh'],['you','isp','ix','dns','cdn','gh']];
+  function spawn(){
+    var toWing=Math.random()<.28;
+    var r=toWing?['you','isp','dns','wing']:routes[Math.floor(Math.random()*routes.length)];
+    packets.push({path:r.map(node),seg:0,u:0,spd:.0045+Math.random()*.003,fail:toWing,fade:1,trail:[]});
+  }
+
+  function lerp(a,b,u){return {x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u};}
+
+  function glow(x,y,r,c,a){
+    var g=cx.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,c.replace('A',a)); g.addColorStop(1,c.replace('A',0));
+    cx.fillStyle=g; cx.beginPath(); cx.arc(x,y,r,0,6.283); cx.fill();
+  }
+
+  function draw(now){
+    var t=(now-t0)/1000; cx.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){var s=stars[i]; var a=.35+.35*Math.sin(t*s.s+s.p);
+      cx.fillStyle='rgba(255,255,255,'+a+')'; cx.beginPath(); cx.arc(s.x,s.y,s.r,0,6.283); cx.fill();}
+
+    for(i=0;i<links.length;i++){var L=links[i]; cx.save();
+      cx.strokeStyle=L.dead?'rgba(224,112,92,.55)':'rgba(110,145,205,.35)'; cx.lineWidth=1;
+      if(L.dead){cx.setLineDash([4,6]); cx.lineDashOffset=-t*8;}
+      cx.beginPath(); cx.moveTo(L.a.x,L.a.y); cx.lineTo(L.b.x,L.b.y); cx.stroke(); cx.restore();}
+
+    for(i=0;i<nodes.length;i++){var N=nodes[i];
+      if(N.down){var pr=10+3*Math.sin(t*2);
+        cx.save(); cx.strokeStyle='rgba(224,112,92,.9)'; cx.setLineDash([3,3]); cx.lineDashOffset=t*6;
+        cx.beginPath(); cx.arc(N.x,N.y,pr,0,6.283); cx.stroke(); cx.restore();
+        cx.fillStyle='#3a2430'; cx.beginPath(); cx.arc(N.x,N.y,5,0,6.283); cx.fill();
+        cx.fillStyle='rgba(224,112,92,.9)'; cx.font='500 12px '+getComputedStyle(document.body).fontFamily;
+        cx.fillText('zZ',N.x+12,N.y-12-4*Math.sin(t*1.5));
+      }else{
+        glow(N.x,N.y,N.goal?26:16,N.goal?'rgba(212,172,85,A)':'rgba(170,200,255,A)',N.goal?.35:.22);
+        cx.fillStyle=N.goal?'#f6d98a':'#cfe0ff'; cx.beginPath(); cx.arc(N.x,N.y,N.goal?5.5:4,0,6.283); cx.fill();
+      }
+      cx.fillStyle=N.down?'#e0705c':N.goal?'#d4ac55':'#9fb0cc';
+      cx.font='12px '+getComputedStyle(document.body).fontFamily; cx.textAlign='center';
+      cx.fillText(N.name,N.x,N.y+(N.id==='isp'||N.id==='dns'||N.down?-18:24)); cx.textAlign='start';
+    }
+
+    for(i=packets.length-1;i>=0;i--){var P=packets[i];
+      var a=P.path[P.seg], b=P.path[P.seg+1];
+      if(!b){packets.splice(i,1);continue;}
+      if(P.fail&&b.down&&P.u>.82){P.fade-=.02; if(P.fade<=0){packets.splice(i,1);
+        burst(b.x,b.y,'#e0705c','timeout'); continue;}}
+      else{P.u+=P.spd*(reduce?.4:1); if(P.u>=1){P.u=0;P.seg++; if(P.seg>=P.path.length-1){
+        if(P.path[P.path.length-1].goal)burst(P.path[P.path.length-1].x,P.path[P.path.length-1].y,'#f6d98a','200 OK');
+        packets.splice(i,1);continue;}}}
+      var p=lerp(a,b,Math.min(P.u,1)); P.trail.push(p); if(P.trail.length>14)P.trail.shift();
+      for(var k=0;k<P.trail.length;k++){var q=P.trail[k];
+        cx.fillStyle='rgba(246,217,138,'+(k/P.trail.length*.35*P.fade)+')'; cx.beginPath(); cx.arc(q.x,q.y,1.6,0,6.283); cx.fill();}
+      glow(p.x,p.y,10,'rgba(246,217,138,A)',.35*P.fade);
+      cx.fillStyle='rgba(255,243,200,'+P.fade+')'; cx.beginPath(); cx.arc(p.x,p.y,2.6,0,6.283); cx.fill();
+    }
+
+    for(i=pings.length-1;i>=0;i--){var g=pings[i]; g.u+=reduce?.03:.022;
+      var dst=g.u<=1?lerp(g.from,g.to,g.u):lerp(g.to,g.from,g.u-1);
+      cx.strokeStyle='rgba(255,243,200,.5)'; cx.lineWidth=1.2; cx.beginPath();
+      var back=g.u<=1?lerp(g.from,g.to,Math.max(0,g.u-.12)):lerp(g.to,g.from,Math.max(0,g.u-1.12));
+      cx.moveTo(back.x,back.y); cx.lineTo(dst.x,dst.y); cx.stroke();
+      cx.fillStyle='#fff3c8'; cx.beginPath(); cx.arc(dst.x,dst.y,2.4,0,6.283); cx.fill();
+      if(g.u>=2){burst(g.from.x,g.from.y,g.to.down?'#e0705c':'#8fd1a8',g.to.down?'timeout':g.ms+' ms'); pings.splice(i,1);}
+    }
+
+    for(i=bursts.length-1;i>=0;i--){var B=bursts[i]; B.l-=.012;
+      if(B.l<=0){bursts.splice(i,1);continue;}
+      cx.strokeStyle=B.c; cx.globalAlpha=B.l; cx.beginPath(); cx.arc(B.x,B.y,(1-B.l)*26+4,0,6.283); cx.stroke();
+      cx.fillStyle=B.c; cx.font='500 12px '+"ui-monospace,Menlo,Consolas,monospace"; cx.textAlign='center';
+      cx.fillText(B.txt,B.x,B.y-14-(1-B.l)*14); cx.textAlign='start'; cx.globalAlpha=1;}
+
+    requestAnimationFrame(draw);
+  }
+  var bursts=[];
+  function burst(x,y,c,txt){bursts.push({x:x,y:y,c:c,txt:txt,l:1});}
+
+  cv.addEventListener('click',function(e){
+    var from={x:e.clientX,y:e.clientY}, best=null, bd=1e9;
+    nodes.forEach(function(n){var d=Math.hypot(n.x-from.x,n.y-from.y); if(d<bd){bd=d;best=n;}});
+    var ms=Math.max(1,Math.round(bd/18+Math.random()*4));
+    pings.push({from:from,to:best,u:0,ms:ms});
+    log('$ ping '+best.name.replace('（休憩中）','').toLowerCase(),'cmd');
+    log(best.down?'Request timed out.（ただいまお昼寝中）':'Reply from '+best.name+': time='+ms+'ms TTL=64', best.down?'err':'');
+  });
+
+  addEventListener('resize',resize); resize();
+  for(var i=0;i<4;i++)spawn();
+  setInterval(spawn,reduce?2600:1100);
+  requestAnimationFrame(draw);
+
+  var out=document.getElementById('out'), inp=document.getElementById('cmd'), started=Date.now(), hist=[], hi=0;
+  function log(text,cls){var d=document.createElement('div'); d.textContent=text; if(cls)d.className=cls; out.appendChild(d); out.scrollTop=out.scrollHeight;}
+  function since(){var s=Math.floor((Date.now()-started)/1000); return Math.floor(s/60)+' 分 '+(s%60)+' 秒';}
+
+  var C={
+    help:function(){return ['使えるコマンド：','  ping <名前>     ping wing / ping github / ping you','  traceroute <先> traceroute coffee など','  dig <名前>      dig mytech-blog.com','  status          いまの状況','  uptime          このページを開いてからの時間','  ls / whoami / date / sudo / clear'];},
+    ping:function(a){var h=(a[0]||'').toLowerCase();
+      if(!h)return ['usage: ping <名前>'];
+      if(/wing|conoha|mytech|blog|lab/.test(h))return [{t:'Pinging '+h+' ...'},{t:'Request timed out.（ただいまお昼寝中）',c:'err'},{t:'Request timed out.（まだお昼寝中）',c:'err'},{t:'ロス 100%。起きるのを待ちましょう。',c:'mute'}];
+      if(/you|me|あなた/.test(h))return [{t:'Reply from あなた: time=0ms（いつも見てくれてありがとうございます）',c:'ok'}];
+      var ms=Math.round(8+Math.random()*30); return [{t:'Reply from '+h+': time='+ms+'ms TTL=64'},{t:'Reply from '+h+': time='+(ms+2)+'ms TTL=64'},{t:'ロス 0%。こちらは元気です。',c:'ok'}];},
+    traceroute:function(a){var h=(a[0]||'coffee').toLowerCase();
+      if(/coffee|コーヒー|tea|お茶/.test(h))return [' 1  kitchen     2 ms',' 2  kettle      3 min（お湯を沸かしています）',' 3  mug         4 ms',{t:' 4  あなた      ☕ 到達。ひと休みしましょう',c:'ok'}];
+      if(/wing|blog|mytech/.test(h))return [' 1  home-router   1 ms',' 2  isp           6 ms',' 3  ix           11 ms',{t:' 4  * * *         Request timed out.',c:'err'},{t:' 5  * * *         いまは届きません',c:'err'}];
+      return [' 1  home-router   1 ms',' 2  isp           6 ms',' 3  '+h+'   12 ms'];},
+    dig:function(a){var h=(a[0]||'mytech-blog.com').toLowerCase();
+      if(/mytech-blog/.test(h))return [';; ANSWER SECTION:',h+'.  300  IN  A  185.199.108.153',{t:';; いまは GitHub Pages のお知らせページに向けています',c:'mute'}];
+      return [';; ANSWER SECTION:',h+'.  3600  IN  A  192.0.2.1',{t:';; 例のアドレス（RFC 5737）です',c:'mute'}];},
+    status:function(){return [{t:'blog ........ メンテナンス中',c:'err'},{t:'network lab . メンテナンス中',c:'err'},{t:'tools ....... メンテナンス中',c:'err'},{t:'このページ .. 元気です',c:'ok'},'復旧したら X（@MyTechBlogJP）でお知らせします。'];},
+    uptime:function(){return ['このページを開いてから '+since()+'。のんびりしていってください。'];},
+    ls:function(){return ['articles/（お昼寝中）  labs/（お昼寝中）  tools/（お昼寝中）  this-page.html'];},
+    whoami:function(){return ['guest。ブログを見に来てくれた、大切な読者さんです。'];},
+    date:function(){return [new Date().toLocaleString('ja-JP')];},
+    sudo:function(){return [{t:'権限がありません。サーバーを起こせるのは ConoHa だけのようです。',c:'err'}];},
+    exit:function(){return ['ターミナルは閉じられません。もう少しだけ遊んでいってください。'];},
+    clear:function(){out.textContent='';return [];}
+  };
+  C.cls=C.clear; C.tracert=C.traceroute; C.nslookup=C.dig;
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault(); var v=inp.value.trim(); inp.value=''; if(!v)return;
+    hist.push(v); hi=hist.length; log('$ '+v,'cmd');
+    var p=v.split(/\s+/), f=C[p[0].toLowerCase()];
+    var res=f?f(p.slice(1)):[{t:p[0]+': command not found（help で一覧が出ます）',c:'err'}];
+    res.forEach(function(r){typeof r==='string'?log(r):log(r.t,r.c);});
+  });
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='ArrowUp'&&hi>0){hi--;inp.value=hist[hi];e.preventDefault();}
+    if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||'';e.preventDefault();}
+  });
+
+  log('Welcome to mytech-blog (maintenance mode)','ok');
+  log('サーバーはお休み中ですが、このターミナルは動いています。help と打ってみてください。','mute');
+})();
+</script>
 </body>
 </html>
