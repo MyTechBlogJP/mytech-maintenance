@@ -15,45 +15,51 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{
-  min-height:100vh; color:var(--ink); overflow-x:hidden;
-  background:radial-gradient(1200px 700px at 70% -10%, #1c3466 0%, var(--sky-2) 35%, var(--sky-1) 75%);
+  overflow:hidden; color:var(--ink);
+  background:
+    radial-gradient(1.2px 1.2px at 6% 18%, rgba(255,255,255,.35), transparent 60%),
+    radial-gradient(1px 1px at 94% 30%, rgba(255,255,255,.3), transparent 60%),
+    radial-gradient(1px 1px at 4% 78%, rgba(255,255,255,.25), transparent 60%),
+    radial-gradient(1.2px 1.2px at 96% 86%, rgba(255,255,255,.3), transparent 60%),
+    radial-gradient(1px 1px at 90% 9%, rgba(255,255,255,.25), transparent 60%),
+    radial-gradient(1100px 650px at 60% -10%, #1c3466 0%, var(--sky-2) 38%, var(--sky-1) 78%);
   font-family:"IBM Plex Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
-canvas#sky{position:fixed; inset:0; width:100%; height:100%; display:block; cursor:crosshair}
-.wrap{position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column; pointer-events:none}
-.wrap a,.wrap input,.term{pointer-events:auto}
-header{display:flex; align-items:center; justify-content:space-between; padding:20px 28px}
-.logo{font-weight:700; letter-spacing:.16em; font-size:17px}
+.wrap{width:min(760px,calc(100% - 32px)); height:100vh; height:100dvh; margin:0 auto; display:flex; flex-direction:column}
+header{display:flex; align-items:center; justify-content:space-between; padding:18px 0 4px}
+.logo{font-weight:700; letter-spacing:.16em; font-size:15px}
 .logo span{color:var(--gold)}
-.xbtn{display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid rgba(212,172,85,.6);
-  border-radius:999px; color:var(--gold); text-decoration:none; font-size:13px; background:rgba(11,21,41,.55); backdrop-filter:blur(4px)}
+.xbtn{display:inline-flex; align-items:center; gap:8px; padding:6px 13px; border:1px solid rgba(212,172,85,.6);
+  border-radius:999px; color:var(--gold); text-decoration:none; font-size:12px}
 .xbtn:hover{background:rgba(212,172,85,.12)}
-.xbtn svg{width:14px; height:14px}
-.hero{text-align:center; padding:6vh 24px 0}
-.eyebrow{font:600 12px/1 var(--mono); letter-spacing:.3em; color:var(--gold)}
-h1{margin:18px 0 12px; font-size:clamp(22px,3.4vw,36px); font-weight:700; letter-spacing:.04em; line-height:1.5;
-  text-shadow:0 2px 24px rgba(0,0,0,.45)}
-.lead{margin:0; color:var(--sub); font-size:clamp(14px,1.5vw,16px); line-height:1.9}
-.hint{margin-top:14px; font:12px/1.6 var(--mono); color:var(--dim)}
-.spacer{flex:1; min-height:34vh}
-.term{width:min(760px,calc(100% - 32px)); margin:0 auto 28px; background:rgba(6,12,24,.82); border:1px solid var(--line);
-  border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,.45); backdrop-filter:blur(6px); overflow:hidden}
-.term-bar{display:flex; align-items:center; gap:7px; padding:10px 14px; border-bottom:1px solid var(--line)}
+.xbtn svg{width:13px; height:13px}
+.hero{text-align:center; padding:2.4vh 0 2vh}
+.eyebrow{font:600 11px/1 var(--mono); letter-spacing:.3em; color:var(--gold)}
+h1{margin:12px 0 8px; font-size:clamp(19px,2.8vw,27px); font-weight:700; letter-spacing:.04em; line-height:1.5}
+.lead{margin:0; color:var(--sub); font-size:clamp(13px,1.4vw,15px); line-height:1.8}
+.panel{position:relative; flex:0 0 auto; height:clamp(150px,30vh,240px); border:1px solid var(--line); border-radius:12px;
+  background:rgba(8,15,30,.6); overflow:hidden}
+.panel canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+.panel .tag{position:absolute; left:12px; top:9px; font:11px var(--mono); color:var(--dim); pointer-events:none}
+.panel .tag b{color:var(--gold-2); font-weight:500}
+.hint{margin:8px 0 12px; text-align:center; font:11.5px/1.6 var(--mono); color:var(--dim)}
+.term{flex:1 1 auto; min-height:140px; display:flex; flex-direction:column; background:rgba(6,12,24,.82);
+  border:1px solid var(--line); border-radius:12px; box-shadow:0 16px 48px rgba(0,0,0,.4); overflow:hidden}
+.term-bar{display:flex; align-items:center; gap:7px; padding:9px 14px; border-bottom:1px solid var(--line)}
 .term-bar i{width:10px; height:10px; border-radius:50%; display:block}
 .term-bar b{flex:1; text-align:center; font:500 12px var(--mono); color:var(--dim); margin-right:44px}
-.out{height:170px; overflow-y:auto; padding:12px 16px 4px; font:13px/1.7 var(--mono); color:#cbd5e6; white-space:pre-wrap; word-break:break-word}
+.out{flex:1 1 auto; min-height:0; overflow-y:auto; padding:10px 16px 4px; font:12.5px/1.7 var(--mono); color:#cbd5e6; white-space:pre-wrap; word-break:break-word}
 .out .cmd{color:var(--green)} .out .err{color:var(--red)} .out .ok{color:var(--gold-2)} .out .mute{color:var(--dim)}
-.line{display:flex; align-items:center; gap:8px; padding:4px 16px 14px; font:13px var(--mono)}
+.line{display:flex; align-items:center; gap:8px; padding:4px 16px 12px; font:12.5px var(--mono)}
 .line label{color:var(--green); white-space:nowrap}
-.line input{flex:1; background:transparent; border:0; outline:0; color:var(--ink); font:13px var(--mono); caret-color:var(--gold)}
-footer{text-align:center; font-size:11px; color:var(--dim); padding:0 0 18px}
-.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
-@media (max-width:600px){ header{padding:16px} .out{height:140px} .spacer{min-height:30vh} }
+.line input{flex:1; min-width:0; background:transparent; border:0; outline:0; color:var(--ink); font:12.5px var(--mono); caret-color:var(--gold)}
+footer{text-align:center; font-size:11px; color:var(--dim); padding:10px 0 14px}
+@media (max-width:600px){ .line label{display:none} .hint{font-size:10.5px} }
+@media (max-height:560px){ body{overflow:auto} .wrap{height:auto} .term{min-height:220px} }
 </style>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
 <div class="wrap">
   <header>
     <div class="logo">MY TECH <span>BLOG</span></div>
@@ -67,10 +73,13 @@ footer{text-align:center; font-size:11px; color:var(--dim); padding:0 0 18px}
     <div class="eyebrow">MAINTENANCE</div>
     <h1>ただいま、サーバーはメンテナンス中です。</h1>
     <p class="lead">復旧時期は未定です。復旧したら X でお知らせします。</p>
-    <p class="hint">夜空をクリックすると ping が飛びます ・ 下のターミナルで help と打ってみてください</p>
   </section>
 
-  <div class="spacer"></div>
+  <div class="panel" id="panel">
+    <canvas id="net" aria-label="あなたから宛先までの経路を示す図。ノードをクリックすると宛先が変わります"></canvas>
+    <div class="tag">$ traceroute <b id="tgt">github</b></div>
+  </div>
+  <p class="hint">図のノードをクリックすると宛先が変わります ・ 下のターミナルで help</p>
 
   <section class="term" aria-label="ターミナル">
     <div class="term-bar"><i style="background:#e0705c"></i><i style="background:#d4ac55"></i><i style="background:#5fae86"></i><b>guest@mytech-blog:~</b></div>
@@ -86,141 +95,177 @@ footer{text-align:center; font-size:11px; color:var(--dim); padding:0 0 18px}
 
 <script>
 (function(){
-  var cv=document.getElementById('sky'), cx=cv.getContext('2d');
-  var W=0,H=0,DPR=1, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var stars=[], nodes=[], links=[], packets=[], pings=[], t0=performance.now();
+  var panel=document.getElementById('panel'), cv=document.getElementById('net'), cx=cv.getContext('2d');
+  var tgtEl=document.getElementById('tgt'), out=document.getElementById('out'), inp=document.getElementById('cmd');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,DPR=1,t0=performance.now();
+  var FONT=getComputedStyle(document.body).fontFamily, MONO='ui-monospace,Menlo,Consolas,monospace';
 
+  // ノード（パネル内の位置は割合、lab は名前を上下どちらに出すか）
   var defs=[
-    {id:'you',  name:'あなた',       x:.10,y:.56},
-    {id:'isp',  name:'ISP',          x:.25,y:.44},
-    {id:'ix',   name:'IX',           x:.38,y:.60},
-    {id:'dns',  name:'DNS',          x:.50,y:.46},
-    {id:'wing', name:'WING（休憩中）',x:.70,y:.36, down:true},
-    {id:'cdn',  name:'回り道',       x:.66,y:.62},
-    {id:'gh',   name:'GitHub Pages', x:.86,y:.52, goal:true}
+    {id:'you', name:'あなた',        cmd:'you',    host:'あなた',                 x:.07,y:.60,lab:1},
+    {id:'isp', name:'ISP',           cmd:'isp',    host:'isp.example.net',        x:.23,y:.38,lab:-1},
+    {id:'ix',  name:'IX',            cmd:'ix',     host:'ix.osaka.example',       x:.38,y:.68,lab:1},
+    {id:'dns', name:'DNS',           cmd:'dns',    host:'resolver.example',       x:.52,y:.42,lab:-1},
+    {id:'wing',name:'WING（休憩中）',cmd:'wing',   host:'wing.conoha',            x:.74,y:.24,lab:-1,down:1},
+    {id:'cdn', name:'回り道',        cmd:'detour', host:'detour.example',         x:.72,y:.72,lab:1},
+    {id:'gh',  name:'GitHub Pages',  cmd:'github', host:'mytechblogjp.github.io', x:.91,y:.50,lab:1,goal:1}
   ];
   var edges=[['you','isp'],['isp','ix'],['isp','dns'],['ix','dns'],['dns','wing'],['dns','cdn'],['ix','cdn'],['cdn','gh'],['wing','gh']];
+  var nodes={}, adj={};
+  defs.forEach(function(d){nodes[d.id]=d; adj[d.id]=[];});
+  edges.forEach(function(e){adj[e[0]].push(e[1]); adj[e[1]].push(e[0]);});
 
-  function node(id){for(var i=0;i<nodes.length;i++)if(nodes[i].id===id)return nodes[i];}
+  function route(to){ // you から to までの最短経路（WING 宛て以外は WING を通らない）
+    var prev={you:null}, q=['you'];
+    while(q.length){var c=q.shift(); if(c===to)break;
+      adj[c].forEach(function(n){ if(n in prev)return; if(n==='wing'&&to!=='wing')return; prev[n]=c; q.push(n); });}
+    var p=[], c2=to; while(c2){p.unshift(c2); c2=prev[c2];} return p;
+  }
 
   function resize(){
-    DPR=Math.min(window.devicePixelRatio||1,2); W=innerWidth; H=innerHeight;
+    DPR=Math.min(window.devicePixelRatio||1,2); W=panel.clientWidth; H=panel.clientHeight;
     cv.width=W*DPR; cv.height=H*DPR; cx.setTransform(DPR,0,0,DPR,0,0);
-    var top=Math.min(H*0.30,260), bot=H-Math.min(H*0.36,300);
-    nodes=defs.map(function(d){return {id:d.id,name:d.name,down:d.down,goal:d.goal,
-      x:W*(W<600?(0.06+d.x*0.88):d.x), y:top+(bot-top)*((d.y-.3)/.4)}});
-    links=edges.map(function(e){return {a:node(e[0]),b:node(e[1]),dead:e[0]==='wing'||e[1]==='wing'}});
-    stars=[]; var n=Math.round(W*H/5200);
-    for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,p:Math.random()*6.28,s:.4+Math.random()*1.2});
+    var px=Math.max(34,W*.05), top=30, bot=22;
+    defs.forEach(function(d){d.px=px+d.x*(W-px*2); d.py=top+d.y*(H-top-bot);});
   }
 
-  var routes=[['you','isp','dns','cdn','gh'],['you','isp','ix','cdn','gh'],['you','isp','ix','dns','cdn','gh']];
-  function spawn(){
-    var toWing=Math.random()<.28;
-    var r=toWing?['you','isp','dns','wing']:routes[Math.floor(Math.random()*routes.length)];
-    packets.push({path:r.map(node),seg:0,u:0,spd:.0045+Math.random()*.003,fail:toWing,fade:1,trail:[]});
+  // traceroute の実行状態
+  var run=null, bubbles=[], printedFor={};
+  function setTarget(id,fromUser){
+    tgtEl.textContent=nodes[id].cmd;
+    var path=route(id), print=fromUser||!printedFor[id];
+    if(print){ log('$ traceroute '+nodes[id].cmd,'cmd');
+      if(id==='you'){ log(' 0  あなた   0 ms（いつも見てくれてありがとうございます）','ok'); } }
+    printedFor[id]=1;
+    run={to:id,path:path,seg:0,u:0,ms:0,hop:0,print:print&&id!=='you',fade:1,trail:[],done:false,wait:0,timeouts:0};
+    if(id==='you'){ bubble(nodes.you,'0 ms','#f6d98a'); run.done=true; run.wait=performance.now()+2600; }
   }
+  function bubble(n,txt,c){bubbles.push({x:n.px,y:n.py,txt:txt,c:c,l:1});}
+  function hopLine(n,ms){ var h=(' '+run.hop).slice(-2)+'  '+(n.host+'                         ').slice(0,26)+ms+' ms'; return h; }
 
-  function lerp(a,b,u){return {x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u};}
-
-  function glow(x,y,r,c,a){
-    var g=cx.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,c.replace('A',a)); g.addColorStop(1,c.replace('A',0));
-    cx.fillStyle=g; cx.beginPath(); cx.arc(x,y,r,0,6.283); cx.fill();
-  }
-
-  function draw(now){
-    var t=(now-t0)/1000; cx.clearRect(0,0,W,H);
-    for(var i=0;i<stars.length;i++){var s=stars[i]; var a=.35+.35*Math.sin(t*s.s+s.p);
-      cx.fillStyle='rgba(255,255,255,'+a+')'; cx.beginPath(); cx.arc(s.x,s.y,s.r,0,6.283); cx.fill();}
-
-    for(i=0;i<links.length;i++){var L=links[i]; cx.save();
-      cx.strokeStyle=L.dead?'rgba(224,112,92,.55)':'rgba(110,145,205,.35)'; cx.lineWidth=1;
-      if(L.dead){cx.setLineDash([4,6]); cx.lineDashOffset=-t*8;}
-      cx.beginPath(); cx.moveTo(L.a.x,L.a.y); cx.lineTo(L.b.x,L.b.y); cx.stroke(); cx.restore();}
-
-    for(i=0;i<nodes.length;i++){var N=nodes[i];
-      if(N.down){var pr=10+3*Math.sin(t*2);
-        cx.save(); cx.strokeStyle='rgba(224,112,92,.9)'; cx.setLineDash([3,3]); cx.lineDashOffset=t*6;
-        cx.beginPath(); cx.arc(N.x,N.y,pr,0,6.283); cx.stroke(); cx.restore();
-        cx.fillStyle='#3a2430'; cx.beginPath(); cx.arc(N.x,N.y,5,0,6.283); cx.fill();
-        cx.fillStyle='rgba(224,112,92,.9)'; cx.font='500 12px '+getComputedStyle(document.body).fontFamily;
-        cx.fillText('zZ',N.x+12,N.y-12-4*Math.sin(t*1.5));
-      }else{
-        glow(N.x,N.y,N.goal?26:16,N.goal?'rgba(212,172,85,A)':'rgba(170,200,255,A)',N.goal?.35:.22);
-        cx.fillStyle=N.goal?'#f6d98a':'#cfe0ff'; cx.beginPath(); cx.arc(N.x,N.y,N.goal?5.5:4,0,6.283); cx.fill();
+  function step(now){
+    if(!run)return;
+    if(run.done){ if(now>run.wait){ setTarget(run.to,false);} return; }
+    var a=nodes[run.path[run.seg]], b=nodes[run.path[run.seg+1]];
+    if(b.down){ // WING 手前で消えていく
+      run.u+=(reduce?.006:.012);
+      if(run.u>.78){ run.fade-=.03;
+        if(run.fade<=0&&!run.timeoutAt){ run.timeoutAt=now; } }
+      if(run.timeoutAt){
+        var k=Math.floor((now-run.timeoutAt)/650);
+        while(run.timeouts<=k&&run.timeouts<3){ run.timeouts++; bubble(b,'* * *','#e0705c');
+          if(run.print){ run.hop++; log((' '+run.hop).slice(-2)+'  * * *                       Request timed out.','err'); } }
+        if(run.timeouts>=3&&now-run.timeoutAt>2000){
+          if(run.print)log('    WING はお昼寝中です。起きるまで GitHub Pages で待っています。','mute');
+          run.done=true; run.wait=now+2400; }
       }
-      cx.fillStyle=N.down?'#e0705c':N.goal?'#d4ac55':'#9fb0cc';
-      cx.font='12px '+getComputedStyle(document.body).fontFamily; cx.textAlign='center';
-      cx.fillText(N.name,N.x,N.y+(N.id==='isp'||N.id==='dns'||N.down?-18:24)); cx.textAlign='start';
+      return;
     }
-
-    for(i=packets.length-1;i>=0;i--){var P=packets[i];
-      var a=P.path[P.seg], b=P.path[P.seg+1];
-      if(!b){packets.splice(i,1);continue;}
-      if(P.fail&&b.down&&P.u>.82){P.fade-=.02; if(P.fade<=0){packets.splice(i,1);
-        burst(b.x,b.y,'#e0705c','timeout'); continue;}}
-      else{P.u+=P.spd*(reduce?.4:1); if(P.u>=1){P.u=0;P.seg++; if(P.seg>=P.path.length-1){
-        if(P.path[P.path.length-1].goal)burst(P.path[P.path.length-1].x,P.path[P.path.length-1].y,'#f6d98a','200 OK');
-        packets.splice(i,1);continue;}}}
-      var p=lerp(a,b,Math.min(P.u,1)); P.trail.push(p); if(P.trail.length>14)P.trail.shift();
-      for(var k=0;k<P.trail.length;k++){var q=P.trail[k];
-        cx.fillStyle='rgba(246,217,138,'+(k/P.trail.length*.35*P.fade)+')'; cx.beginPath(); cx.arc(q.x,q.y,1.6,0,6.283); cx.fill();}
-      glow(p.x,p.y,10,'rgba(246,217,138,A)',.35*P.fade);
-      cx.fillStyle='rgba(255,243,200,'+P.fade+')'; cx.beginPath(); cx.arc(p.x,p.y,2.6,0,6.283); cx.fill();
+    run.u+=(reduce?.008:.018);
+    if(run.u>=1){ run.u=0; run.seg++; run.hop++;
+      var ms=Math.round(run.ms+2+Math.random()*(b.goal?9:5)); run.ms=ms;
+      bubble(b,ms+' ms',b.goal?'#f6d98a':'#9fc3ff');
+      if(run.print)log(hopLine(b,ms),b.goal?'ok':'');
+      if(run.seg>=run.path.length-1){
+        bubble(b,'200 OK','#8fd1a8');
+        if(run.print)log('    到達。ブログのかわりに、このページを届けています。','mute');
+        run.done=true; run.wait=now+2600; }
     }
+  }
 
-    for(i=pings.length-1;i>=0;i--){var g=pings[i]; g.u+=reduce?.03:.022;
-      var dst=g.u<=1?lerp(g.from,g.to,g.u):lerp(g.to,g.from,g.u-1);
-      cx.strokeStyle='rgba(255,243,200,.5)'; cx.lineWidth=1.2; cx.beginPath();
-      var back=g.u<=1?lerp(g.from,g.to,Math.max(0,g.u-.12)):lerp(g.to,g.from,Math.max(0,g.u-1.12));
-      cx.moveTo(back.x,back.y); cx.lineTo(dst.x,dst.y); cx.stroke();
-      cx.fillStyle='#fff3c8'; cx.beginPath(); cx.arc(dst.x,dst.y,2.4,0,6.283); cx.fill();
-      if(g.u>=2){burst(g.from.x,g.from.y,g.to.down?'#e0705c':'#8fd1a8',g.to.down?'timeout':g.ms+' ms'); pings.splice(i,1);}
+  function glow(x,y,r,rgb,a){ var g=cx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,'rgba('+rgb+','+a+')'); g.addColorStop(1,'rgba('+rgb+',0)'); cx.fillStyle=g; cx.beginPath(); cx.arc(x,y,r,0,6.283); cx.fill(); }
+
+  function onPath(a,b){ if(!run)return false; var p=run.path;
+    for(var i=0;i<p.length-1;i++){ if((p[i]===a&&p[i+1]===b)||(p[i]===b&&p[i+1]===a))return i<run.seg+1; } return false; }
+  function inRoute(a,b){ if(!run)return false; var p=run.path;
+    for(var i=0;i<p.length-1;i++){ if((p[i]===a&&p[i+1]===b)||(p[i]===b&&p[i+1]===a))return true; } return false; }
+
+  var hover=null;
+  function draw(now){
+    var t=(now-t0)/1000; step(now); cx.clearRect(0,0,W,H);
+    // 線
+    edges.forEach(function(e){ var A=nodes[e[0]], B=nodes[e[1]], dead=e[0]==='wing'||e[1]==='wing';
+      var lit=inRoute(e[0],e[1]), done=onPath(e[0],e[1]);
+      cx.save(); cx.lineWidth=lit?1.4:1;
+      if(dead){ cx.setLineDash([4,6]); cx.lineDashOffset=-t*8; cx.strokeStyle=lit?'rgba(224,112,92,.9)':'rgba(224,112,92,.4)'; }
+      else cx.strokeStyle=done?'rgba(246,217,138,.75)':lit?'rgba(212,172,85,.35)':'rgba(110,145,205,.28)';
+      cx.beginPath(); cx.moveTo(A.px,A.py); cx.lineTo(B.px,B.py); cx.stroke(); cx.restore(); });
+    // ノード
+    defs.forEach(function(N){
+      var sel=run&&run.to===N.id, hv=hover===N.id;
+      if(N.down){ var pr=9+2.5*Math.sin(t*2);
+        cx.save(); cx.strokeStyle='rgba(224,112,92,.9)'; cx.setLineDash([3,3]); cx.lineDashOffset=t*6;
+        cx.beginPath(); cx.arc(N.px,N.py,pr,0,6.283); cx.stroke(); cx.restore();
+        cx.fillStyle='#3a2430'; cx.beginPath(); cx.arc(N.px,N.py,4.5,0,6.283); cx.fill();
+        cx.fillStyle='rgba(224,112,92,.85)'; cx.font='500 11px '+FONT; cx.fillText('zZ',N.px+12,N.py-9-3*Math.sin(t*1.5));
+      }else{
+        if(N.goal||sel||hv) glow(N.px,N.py,N.goal?22:16,N.goal?'212,172,85':'170,200,255',(sel||hv)?.4:.25);
+        cx.fillStyle=N.goal?'#f6d98a':'#cfe0ff'; cx.beginPath(); cx.arc(N.px,N.py,N.goal?5:3.8,0,6.283); cx.fill();
+      }
+      if(sel&&!N.down){ cx.strokeStyle='rgba(246,217,138,.7)'; cx.lineWidth=1; cx.beginPath(); cx.arc(N.px,N.py,10,0,6.283); cx.stroke(); }
+      cx.fillStyle=N.down?'#e0705c':N.goal?'#d4ac55':(sel||hv)?'#e8edf6':'#9fb0cc';
+      cx.font='12px '+FONT; cx.textAlign='center';
+      cx.fillText(N.name,N.px,N.py+(N.lab<0?-14:21)); cx.textAlign='start';
+    });
+    // パケット
+    if(run&&!run.done&&run.path.length>1){
+      var a=nodes[run.path[run.seg]], b=nodes[run.path[run.seg+1]], u=Math.min(run.u,1);
+      var p={x:a.px+(b.px-a.px)*u, y:a.py+(b.py-a.py)*u};
+      if(run.fade>0){ run.trail.push(p); if(run.trail.length>16)run.trail.shift(); }
+      for(var k=0;k<run.trail.length;k++){ var q=run.trail[k];
+        cx.fillStyle='rgba(246,217,138,'+(k/run.trail.length*.4*Math.max(run.fade,0))+')'; cx.beginPath(); cx.arc(q.x,q.y,1.6,0,6.283); cx.fill(); }
+      if(run.fade>0){ glow(p.x,p.y,11,'246,217,138',.4*run.fade);
+        cx.fillStyle='rgba(255,243,200,'+run.fade+')'; cx.beginPath(); cx.arc(p.x,p.y,2.8,0,6.283); cx.fill(); }
     }
-
-    for(i=bursts.length-1;i>=0;i--){var B=bursts[i]; B.l-=.012;
-      if(B.l<=0){bursts.splice(i,1);continue;}
-      cx.strokeStyle=B.c; cx.globalAlpha=B.l; cx.beginPath(); cx.arc(B.x,B.y,(1-B.l)*26+4,0,6.283); cx.stroke();
-      cx.fillStyle=B.c; cx.font='500 12px '+"ui-monospace,Menlo,Consolas,monospace"; cx.textAlign='center';
-      cx.fillText(B.txt,B.x,B.y-14-(1-B.l)*14); cx.textAlign='start'; cx.globalAlpha=1;}
-
+    // 吹き出し（ms / * * * / 200 OK）
+    for(var i=bubbles.length-1;i>=0;i--){ var B=bubbles[i]; B.l-=reduce?.008:.014;
+      if(B.l<=0){bubbles.splice(i,1);continue;}
+      cx.globalAlpha=B.l; cx.fillStyle=B.c; cx.font='500 11px '+MONO; cx.textAlign='center';
+      cx.fillText(B.txt,B.x,B.y-26-(1-B.l)*12); cx.textAlign='start'; cx.globalAlpha=1; }
     requestAnimationFrame(draw);
   }
-  var bursts=[];
-  function burst(x,y,c,txt){bursts.push({x:x,y:y,c:c,txt:txt,l:1});}
 
-  cv.addEventListener('click',function(e){
-    var from={x:e.clientX,y:e.clientY}, best=null, bd=1e9;
-    nodes.forEach(function(n){var d=Math.hypot(n.x-from.x,n.y-from.y); if(d<bd){bd=d;best=n;}});
-    var ms=Math.max(1,Math.round(bd/18+Math.random()*4));
-    pings.push({from:from,to:best,u:0,ms:ms});
-    log('$ ping '+best.name.replace('（休憩中）','').toLowerCase(),'cmd');
-    log(best.down?'Request timed out.（ただいまお昼寝中）':'Reply from '+best.name+': time='+ms+'ms TTL=64', best.down?'err':'');
-  });
+  function hit(e){ var r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top, best=null, bd=26;
+    defs.forEach(function(n){ var d=Math.hypot(n.px-x,n.py-y); if(d<bd){bd=d;best=n.id;} }); return best; }
+  cv.addEventListener('mousemove',function(e){ hover=hit(e); cv.style.cursor=hover?'pointer':'default'; });
+  cv.addEventListener('mouseleave',function(){ hover=null; });
+  cv.addEventListener('click',function(e){ var id=hit(e); if(id)setTarget(id,true); });
 
-  addEventListener('resize',resize); resize();
-  for(var i=0;i<4;i++)spawn();
-  setInterval(spawn,reduce?2600:1100);
-  requestAnimationFrame(draw);
+  if(window.ResizeObserver) new ResizeObserver(resize).observe(panel); else addEventListener('resize',resize);
+  resize();
 
-  var out=document.getElementById('out'), inp=document.getElementById('cmd'), started=Date.now(), hist=[], hi=0;
-  function log(text,cls){var d=document.createElement('div'); d.textContent=text; if(cls)d.className=cls; out.appendChild(d); out.scrollTop=out.scrollHeight;}
-  function since(){var s=Math.floor((Date.now()-started)/1000); return Math.floor(s/60)+' 分 '+(s%60)+' 秒';}
+  // ターミナル
+  var started=Date.now(), hist=[], hi=0;
+  function log(text,cls){ var d=document.createElement('div'); d.textContent=text; if(cls)d.className=cls; out.appendChild(d);
+    while(out.childNodes.length>200)out.removeChild(out.firstChild); out.scrollTop=out.scrollHeight; }
+  function since(){ var s=Math.floor((Date.now()-started)/1000); return Math.floor(s/60)+' 分 '+(s%60)+' 秒'; }
+  function findNode(h){
+    if(/github|gh|pages/.test(h))return 'gh';
+    if(/wing|conoha|mytech|blog|lab/.test(h))return 'wing';
+    if(/detour|cdn|回り道/.test(h))return 'cdn';
+    if(/^dns$|resolver/.test(h))return 'dns';
+    if(/^ix$/.test(h))return 'ix';
+    if(/^isp$/.test(h))return 'isp';
+    if(/^(you|me|あなた)$/.test(h))return 'you';
+    return null;
+  }
 
   var C={
-    help:function(){return ['使えるコマンド：','  ping <名前>     ping wing / ping github / ping you','  traceroute <先> traceroute coffee など','  dig <名前>      dig mytech-blog.com','  status          いまの状況','  uptime          このページを開いてからの時間','  ls / whoami / date / sudo / clear'];},
-    ping:function(a){var h=(a[0]||'').toLowerCase();
+    help:function(){return ['使えるコマンド：','  traceroute <先>  github / wing / dns / coffee など（図の経路が変わります）','  ping <名前>      ping wing / ping github / ping you','  dig <名前>       dig mytech-blog.com','  status           いまの状況','  uptime           このページを開いてからの時間','  ls / whoami / date / sudo / clear'];},
+    ping:function(a){ var h=(a[0]||'').toLowerCase();
       if(!h)return ['usage: ping <名前>'];
       if(/wing|conoha|mytech|blog|lab/.test(h))return [{t:'Pinging '+h+' ...'},{t:'Request timed out.（ただいまお昼寝中）',c:'err'},{t:'Request timed out.（まだお昼寝中）',c:'err'},{t:'ロス 100%。起きるのを待ちましょう。',c:'mute'}];
-      if(/you|me|あなた/.test(h))return [{t:'Reply from あなた: time=0ms（いつも見てくれてありがとうございます）',c:'ok'}];
-      var ms=Math.round(8+Math.random()*30); return [{t:'Reply from '+h+': time='+ms+'ms TTL=64'},{t:'Reply from '+h+': time='+(ms+2)+'ms TTL=64'},{t:'ロス 0%。こちらは元気です。',c:'ok'}];},
-    traceroute:function(a){var h=(a[0]||'coffee').toLowerCase();
+      if(/^(you|me|あなた)$/.test(h))return [{t:'Reply from あなた: time=0ms（いつも見てくれてありがとうございます）',c:'ok'}];
+      var ms=Math.round(8+Math.random()*30); return [{t:'Reply from '+h+': time='+ms+'ms TTL=64'},{t:'Reply from '+h+': time='+(ms+2)+'ms TTL=64'},{t:'ロス 0%。こちらは元気です。',c:'ok'}]; },
+    traceroute:function(a){ var h=(a[0]||'github').toLowerCase();
+      var id=findNode(h); if(id){ setTarget(id,true); return null; }
       if(/coffee|コーヒー|tea|お茶/.test(h))return [' 1  kitchen     2 ms',' 2  kettle      3 min（お湯を沸かしています）',' 3  mug         4 ms',{t:' 4  あなた      ☕ 到達。ひと休みしましょう',c:'ok'}];
-      if(/wing|blog|mytech/.test(h))return [' 1  home-router   1 ms',' 2  isp           6 ms',' 3  ix           11 ms',{t:' 4  * * *         Request timed out.',c:'err'},{t:' 5  * * *         いまは届きません',c:'err'}];
-      return [' 1  home-router   1 ms',' 2  isp           6 ms',' 3  '+h+'   12 ms'];},
-    dig:function(a){var h=(a[0]||'mytech-blog.com').toLowerCase();
+      return [' 1  home-router   1 ms',' 2  isp           6 ms',' 3  '+h+'   12 ms']; },
+    dig:function(a){ var h=(a[0]||'mytech-blog.com').toLowerCase();
       if(/mytech-blog/.test(h))return [';; ANSWER SECTION:',h+'.  300  IN  A  185.199.108.153',{t:';; いまは GitHub Pages のお知らせページに向けています',c:'mute'}];
-      return [';; ANSWER SECTION:',h+'.  3600  IN  A  192.0.2.1',{t:';; 例のアドレス（RFC 5737）です',c:'mute'}];},
+      return [';; ANSWER SECTION:',h+'.  3600  IN  A  192.0.2.1',{t:';; 例のアドレス（RFC 5737）です',c:'mute'}]; },
     status:function(){return [{t:'blog ........ メンテナンス中',c:'err'},{t:'network lab . メンテナンス中',c:'err'},{t:'tools ....... メンテナンス中',c:'err'},{t:'このページ .. 元気です',c:'ok'},'復旧したら X（@MyTechBlogJP）でお知らせします。'];},
     uptime:function(){return ['このページを開いてから '+since()+'。のんびりしていってください。'];},
     ls:function(){return ['articles/（お昼寝中）  labs/（お昼寝中）  tools/（お昼寝中）  this-page.html'];},
@@ -228,16 +273,17 @@ footer{text-align:center; font-size:11px; color:var(--dim); padding:0 0 18px}
     date:function(){return [new Date().toLocaleString('ja-JP')];},
     sudo:function(){return [{t:'権限がありません。サーバーを起こせるのは ConoHa だけのようです。',c:'err'}];},
     exit:function(){return ['ターミナルは閉じられません。もう少しだけ遊んでいってください。'];},
-    clear:function(){out.textContent='';return [];}
+    clear:function(){ out.textContent=''; return []; }
   };
   C.cls=C.clear; C.tracert=C.traceroute; C.nslookup=C.dig;
 
   document.getElementById('form').addEventListener('submit',function(e){
     e.preventDefault(); var v=inp.value.trim(); inp.value=''; if(!v)return;
-    hist.push(v); hi=hist.length; log('$ '+v,'cmd');
-    var p=v.split(/\s+/), f=C[p[0].toLowerCase()];
+    hist.push(v); hi=hist.length;
+    var p=v.split(/\s+/), name=p[0].toLowerCase(), f=C[name];
+    if(!((name==='traceroute'||name==='tracert')&&findNode((p[1]||'github').toLowerCase())))log('$ '+v,'cmd');
     var res=f?f(p.slice(1)):[{t:p[0]+': command not found（help で一覧が出ます）',c:'err'}];
-    res.forEach(function(r){typeof r==='string'?log(r):log(r.t,r.c);});
+    (res||[]).forEach(function(r){ typeof r==='string'?log(r):log(r.t,r.c); });
   });
   inp.addEventListener('keydown',function(e){
     if(e.key==='ArrowUp'&&hi>0){hi--;inp.value=hist[hi];e.preventDefault();}
@@ -246,6 +292,8 @@ footer{text-align:center; font-size:11px; color:var(--dim); padding:0 0 18px}
 
   log('Welcome to mytech-blog (maintenance mode)','ok');
   log('サーバーはお休み中ですが、このターミナルは動いています。help と打ってみてください。','mute');
+  setTarget('gh',false);
+  requestAnimationFrame(draw);
 })();
 </script>
 </body>
